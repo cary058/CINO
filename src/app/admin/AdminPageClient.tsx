@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from "react";
 import { StarBackground } from "@/components/StarBackground";
 import { EarIcon } from "@/components/EarIcon";
+import { getProfessionalQualificationLabel } from "@/lib/professionalLabels";
 import {
   LayoutDashboard,
   Users,
@@ -397,7 +398,7 @@ export default function AdminPage() {
                       </span>
                     </div>
                     <p className="text-blue-200/80"><strong>Образование:</strong> {pro.education}</p>
-                    <p className="text-blue-200/80"><strong>Квалификация:</strong> {pro.qualification}</p>
+                    <p className="text-blue-200/80"><strong>Квалификация:</strong> {getProfessionalQualificationLabel(pro.qualification, pro.verificationStatus)}</p>
                     <p className="text-blue-200/80"><strong>Специализации:</strong> {pro.specializations || "Общие"}</p>
 
                     <div className="flex gap-2 pt-2 border-t border-white/5">

@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from "react";
 import { StarBackground } from "@/components/StarBackground";
 import { EarIcon } from "@/components/EarIcon";
+import { getProfessionalQualificationLabel } from "@/lib/professionalLabels";
 import { Compass, Users, Clock, AlertTriangle, ShieldCheck, Stethoscope, FileText, Send, Check } from "lucide-react";
 
 interface HumanRequest {
@@ -334,7 +335,7 @@ export default function CoordinatorPage() {
                             <div key={pro.id} className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 min-w-0 p-2 rounded-xl bg-white/5">
                               <div>
                                 <span className="font-bold text-white block break-words">{pro.displayName}</span>
-                                <span className="text-[10px] text-purple-200/70 truncate max-w-[140px] block">{pro.qualification}</span>
+                                <span className="text-[10px] text-purple-200/70 truncate max-w-[140px] block">{getProfessionalQualificationLabel(pro.qualification, pro.verificationStatus)}</span>
                                 <span className={`mt-1 inline-flex rounded-full px-2 py-0.5 text-[10px] ${
                                   pro.availability === "AVAILABLE"
                                     ? "bg-emerald-500/15 text-emerald-300"
