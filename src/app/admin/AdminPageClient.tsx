@@ -296,7 +296,6 @@ export default function AdminPage() {
                   <span className="text-blue-300/70">В очереди сейчас</span>
                   <div className="text-2xl font-bold text-amber-300">{dashboardData.metrics.waitingRequests}</div>
                 </div>
-</div>
                 <div className="p-4 rounded-2xl bg-white/5 border border-white/5 space-y-1">
                   <span className="text-blue-300/70">Психологи онлайн</span>
                   <div className="text-2xl font-bold text-purple-300">{dashboardData.metrics.availableProfessionals}</div>
