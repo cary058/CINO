@@ -3,42 +3,32 @@ import React from "react";
 interface EarIconProps {
   className?: string;
   size?: number;
+  /** Kept for compatibility with existing call sites; the mark stays flat and glow-free. */
   glow?: boolean;
 }
 
-export function EarIcon({ className = "text-white", size = 48, glow = false }: EarIconProps) {
+export function EarIcon({ className = "", size = 48 }: EarIconProps) {
   return (
     <svg
       width={size}
       height={size}
-      viewBox="0 0 64 80"
+      viewBox="100 100 535 650"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
-      className={`${className} ${glow ? "drop-shadow-[0_0_12px_rgba(155,197,255,0.7)]" : ""}`}
+      className={className}
+      aria-hidden="true"
+      focusable="false"
     >
-      {/* Outer helix curve */}
-      <path
-        d="M24 10C38 10 52 18 52 36C52 48 44 58 36 64C30 68 22 70 18 66C14 62 16 54 20 50C24 46 28 42 28 36C28 26 22 22 18 22"
-        stroke="currentColor"
-        strokeWidth="3.5"
+      <g
+        stroke="#FFFFFF"
+        strokeWidth="18"
         strokeLinecap="round"
         strokeLinejoin="round"
-      />
-      {/* Inner antihelix curve */}
-      <path
-        d="M32 24C38 27 42 32 42 40C42 46 38 52 32 54"
-        stroke="currentColor"
-        strokeWidth="3"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-      {/* Tragus / canal notch */}
-      <path
-        d="M22 36C25 36 28 38 28 41C28 44 24 46 22 46"
-        stroke="currentColor"
-        strokeWidth="2.8"
-        strokeLinecap="round"
-      />
+      >
+        <path d="M250 720 C177 680 132 587 134 470 C136 326 220 194 333 158 C451 120 568 184 591 296 C612 397 559 475 501 535 C456 581 414 612 408 665 C403 707 430 737 468 735 C501 733 522 709 519 676" />
+        <path d="M231 491 C237 372 300 286 385 273 C442 264 486 297 492 344 C500 397 469 427 433 454 C399 480 378 510 387 541 C395 569 422 580 446 568" />
+        <path d="M354 494 C361 464 389 444 416 450 C442 456 453 481 442 501 C432 520 410 527 396 516 C385 507 391 491 405 488" />
+      </g>
     </svg>
   );
 }
