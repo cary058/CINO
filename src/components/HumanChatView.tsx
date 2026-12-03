@@ -72,7 +72,7 @@ export function HumanChatView({ user }: HumanChatViewProps) {
 
   const loadChatMessages = async (chatId: string) => {
     try {
-      const res = await fetch(`/api/human/chats/${chatId}`);
+      const res = await fetch(`/api/human/chats/${chatId}`, { cache: "no-store" });
       if (res.ok) {
         const data = await res.json();
         const formatted = (data.chat?.messages || []).map((m: any) => ({
@@ -99,6 +99,9 @@ export function HumanChatView({ user }: HumanChatViewProps) {
       if (chatId === activeChat?.id) loadChatMessages(chatId);
     },
     onAssignmentChange: () => loadHumanChats(false),
+    onPollMessages: () => {
+      if (activeChat?.id) loadChatMessages(activeChat.id);
+    },
   });
 
   const handleSendMessage = async (text: string) => {

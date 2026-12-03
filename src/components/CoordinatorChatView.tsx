@@ -76,7 +76,7 @@ export function CoordinatorChatView({ user }: CoordinatorChatViewProps) {
 
   const loadChatMessages = async (chatId: string) => {
     try {
-      const res = await fetch(`/api/human/chats/${chatId}`);
+      const res = await fetch(`/api/human/chats/${chatId}`, { cache: "no-store" });
       if (res.ok) {
         const data = await res.json();
         const formatted = (data.chat?.messages || []).map((m: any) => ({
@@ -103,6 +103,10 @@ export function CoordinatorChatView({ user }: CoordinatorChatViewProps) {
       if (chatId === activeRequest?.chat?.id) loadChatMessages(chatId);
     },
     onAssignmentChange: () => loadActiveRequest(false),
+    onPollMessages: () => {
+      const chatId = activeRequest?.chat?.id;
+      if (chatId) loadChatMessages(chatId);
+    },
   });
 
   const handleCreateRequest = async (e: React.FormEvent) => {

@@ -91,7 +91,7 @@ export default function PsychologistDashboardPage() {
 
   const loadMessages = async (chatId: string) => {
     try {
-      const res = await fetch(`/api/human/chats/${chatId}`);
+      const res = await fetch(`/api/human/chats/${chatId}`, { cache: "no-store" });
       if (res.ok) {
         const data = await res.json();
         const formatted = (data.chat?.messages || []).map((m: any) => ({
@@ -124,6 +124,9 @@ export default function PsychologistDashboardPage() {
       if (chatId === selectedChatId) loadMessages(chatId);
     },
     onAssignmentChange: () => loadDashboard(false),
+    onPollMessages: () => {
+      if (selectedChatId) loadMessages(selectedChatId);
+    },
   });
 
   const handleStatusChange = async (status: AvailabilityStatus) => {
