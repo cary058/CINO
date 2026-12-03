@@ -7,6 +7,7 @@ import { MessageComposer } from "./MessageComposer";
 import { RulesModal } from "./RulesModal";
 import { ReportModal } from "./ReportModal";
 import { SessionUser } from "@/types";
+import { useHumanChatRealtime } from "@/lib/realtime/useHumanChatRealtime";
 
 interface Message {
   id: string;
@@ -50,8 +51,8 @@ export function HumanChatView({ user }: HumanChatViewProps) {
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
   };
 
-  const loadHumanChats = async () => {
-    setIsLoading(true);
+  const loadHumanChats = async (showLoading = true) => {
+    if (showLoading) setIsLoading(true);
     try {
       const res = await fetch("/api/human/chats");
       if (res.ok) {
@@ -65,7 +66,7 @@ export function HumanChatView({ user }: HumanChatViewProps) {
     } catch (err) {
       console.error("Error loading human chats:", err);
     } finally {
-      setIsLoading(false);
+      if (showLoading) setIsLoading(false);
     }
   };
 
@@ -92,6 +93,13 @@ export function HumanChatView({ user }: HumanChatViewProps) {
   useEffect(() => {
     loadHumanChats();
   }, []);
+
+  useHumanChatRealtime({
+    onNewMessage: (chatId) => {
+      if (chatId === activeChat?.id) loadChatMessages(chatId);
+    },
+    onAssignmentChange: () => loadHumanChats(false),
+  });
 
   const handleSendMessage = async (text: string) => {
     if (!activeChat?.id) return;

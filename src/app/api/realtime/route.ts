@@ -26,7 +26,7 @@ export async function GET(req: NextRequest) {
   // Subscribe to chat channel if provided
   let unsubChat: (() => void) | null = null;
   if (chatId) {
-    unsubChat = realtimeBus.subscribe(`chat:${chatId}`, (data) => {
+    unsubChat = realtimeBus.subscribe(`human_chat:${chatId}`, (data) => {
       writer.write(encoder.encode(`event: chat_update\ndata: ${JSON.stringify(data)}\n\n`));
     });
   }

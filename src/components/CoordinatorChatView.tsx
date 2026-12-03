@@ -6,6 +6,7 @@ import { MessageBubble } from "./MessageBubble";
 import { MessageComposer } from "./MessageComposer";
 import { RulesModal } from "./RulesModal";
 import { HumanRequestCategory, SessionUser } from "@/types";
+import { useHumanChatRealtime } from "@/lib/realtime/useHumanChatRealtime";
 
 interface Message {
   id: string;
@@ -55,8 +56,8 @@ export function CoordinatorChatView({ user }: CoordinatorChatViewProps) {
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
   };
 
-  const loadActiveRequest = async () => {
-    setIsLoading(true);
+  const loadActiveRequest = async (showLoading = true) => {
+    if (showLoading) setIsLoading(true);
     try {
       const res = await fetch("/api/human-requests");
       if (res.ok) {
@@ -69,7 +70,7 @@ export function CoordinatorChatView({ user }: CoordinatorChatViewProps) {
     } catch (err) {
       console.error("Error loading human request:", err);
     } finally {
-      setIsLoading(false);
+      if (showLoading) setIsLoading(false);
     }
   };
 
@@ -96,6 +97,13 @@ export function CoordinatorChatView({ user }: CoordinatorChatViewProps) {
   useEffect(() => {
     loadActiveRequest();
   }, []);
+
+  useHumanChatRealtime({
+    onNewMessage: (chatId) => {
+      if (chatId === activeRequest?.chat?.id) loadChatMessages(chatId);
+    },
+    onAssignmentChange: () => loadActiveRequest(false),
+  });
 
   const handleCreateRequest = async (e: React.FormEvent) => {
     e.preventDefault();

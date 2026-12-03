@@ -7,6 +7,7 @@ import { MessageBubble } from "@/components/MessageBubble";
 import { MessageComposer } from "@/components/MessageComposer";
 import { Stethoscope, User, ShieldCheck, ArrowRightLeft, AlertTriangle, XCircle, Clock } from "lucide-react";
 import { AvailabilityStatus } from "@/types";
+import { useHumanChatRealtime } from "@/lib/realtime/useHumanChatRealtime";
 
 interface AssignedChat {
   id: string;
@@ -55,8 +56,8 @@ export default function PsychologistDashboardPage() {
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
   };
 
-  const loadDashboard = async () => {
-    setIsLoading(true);
+  const loadDashboard = async (showLoading = true) => {
+    if (showLoading) setIsLoading(true);
     try {
       const res = await fetch("/api/professional/status");
       if (res.ok) {
@@ -84,7 +85,7 @@ export default function PsychologistDashboardPage() {
     } catch (err) {
       console.error("Error loading psychologist dashboard:", err);
     } finally {
-      setIsLoading(false);
+      if (showLoading) setIsLoading(false);
     }
   };
 
@@ -117,6 +118,13 @@ export default function PsychologistDashboardPage() {
       loadMessages(selectedChatId);
     }
   }, [selectedChatId]);
+
+  useHumanChatRealtime({
+    onNewMessage: (chatId) => {
+      if (chatId === selectedChatId) loadMessages(chatId);
+    },
+    onAssignmentChange: () => loadDashboard(false),
+  });
 
   const handleStatusChange = async (status: AvailabilityStatus) => {
     const previousStatus = availability;
