@@ -12,7 +12,7 @@ export async function GET() {
 
     let chats = [];
 
-    if (user.role === "VOLUNTEER" || user.role === "PROFESSIONAL") {
+    if (user.role === "PROFESSIONAL") {
       // Find chats where user is assigned helper
       chats = await prisma.humanChat.findMany({
         where: {
@@ -54,9 +54,7 @@ export async function GET() {
               id: true,
               anonymousId: true,
               role: true,
-              profile: { select: { displayName: true } },
-              volunteerProfile: { select: { status: true } },
-              professionalProfile: { select: { displayName: true, qualification: true } },
+              profile: { select: { displayName: true } },professionalProfile: { select: { displayName: true, qualification: true } },
             },
           },
           request: true,

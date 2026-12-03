@@ -9,7 +9,7 @@ import { HumanRequestCategory, SessionUser } from "@/types";
 
 interface Message {
   id: string;
-  senderType: "USER" | "COORDINATOR" | "VOLUNTEER" | "PROFESSIONAL" | "SYSTEM";
+  senderType: "USER" | "COORDINATOR" | "PROFESSIONAL" | "SYSTEM";
   senderName?: string;
   content: string;
   createdAt: string;
@@ -209,7 +209,7 @@ export function CoordinatorChatView({ user }: CoordinatorChatViewProps) {
           <div className="space-y-1 max-w-md">
             <h3 className="text-lg font-bold text-white">Хотите поговорить с живым человеком?</h3>
             <p className="text-xs text-blue-200/80 leading-relaxed">
-              Направляющий дежурит на платформе, чтобы выслушать ваш запрос и при необходимости соединить вас с подходящим волонтёром или психологом.
+              Направляющий дежурит на платформе, чтобы выслушать ваш запрос и при необходимости соединить вас с подходящим психологом.
             </p>
           </div>
           <button

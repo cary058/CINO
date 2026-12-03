@@ -26,22 +26,9 @@ export async function POST(req: NextRequest) {
     }
 
     const isCoordinator = hasPermission(user.role, "coordinator:dashboard");
-    const isAssignedHelper = request.assignedHumanId === user.id &&
-      ((request.assignedHumanRole === "VOLUNTEER" && hasPermission(user.role, "volunteer:dashboard")) ||
-       (request.assignedHumanRole === "PROFESSIONAL" && hasPermission(user.role, "professional:dashboard")));
+    const isAssignedHelper = request.assignedHumanId === user.id && request.assignedHumanRole === "PROFESSIONAL" && hasPermission(user.role, "professional:dashboard");
     if (!isCoordinator && !isAssignedHelper) {
       return NextResponse.json({ error: "Доступ запрещен" }, { status: 403 });
-    }
-
-    // Decrement active load if assigned to volunteer
-    if (request.assignedHumanId && request.assignedHumanRole === "VOLUNTEER") {
-      const vol = await prisma.volunteerProfile.findUnique({ where: { userId: request.assignedHumanId } });
-      if (vol && vol.activeConversationsCount > 0) {
-        await prisma.volunteerProfile.update({
-          where: { id: vol.id },
-          data: { activeConversationsCount: { decrement: 1 } },
-        });
-      }
     }
 
     // Close request and chat

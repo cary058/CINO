@@ -78,11 +78,7 @@ export async function getCurrentUser(): Promise<SessionUser | null> {
       where: { id: payload.userId },
       include: {
         profile: true,
-        consents: true,
-        volunteerProfile: true,
-        professionalProfile: true,
-        volunteerProgress: true,
-      },
+        consents: true,professionalProfile: true,},
     });
 
     if (!user || user.status === "DELETED") return null;
@@ -111,15 +107,6 @@ export async function getCurrentUser(): Promise<SessionUser | null> {
       language: user.profile?.language || "ru",
       hasAcceptedConsents,
       hasAcceptedHumanRules,
-      volunteerProfile: user.volunteerProfile
-        ? {
-            status: user.volunteerProfile.status as any,
-            availability: user.volunteerProfile.availability as any,
-            trainingCompleted: !!user.volunteerProgress?.[0]?.trainingCompleted,
-            maxActiveConversations: user.volunteerProfile.maxActiveConversations,
-            activeConversationsCount: user.volunteerProfile.activeConversationsCount,
-          }
-        : null,
       professionalProfile: user.professionalProfile
         ? {
             verificationStatus: user.professionalProfile.verificationStatus as any,

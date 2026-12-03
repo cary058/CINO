@@ -123,16 +123,6 @@ export function Sidebar({
             </a>
           )}
 
-          {user && hasPermission(user.role, "volunteer:dashboard") && (
-            <a
-              href="/volunteer/dashboard"
-              className="flex items-center gap-3 w-full px-4 py-2 rounded-xl text-xs text-emerald-200 hover:bg-emerald-500/10 transition-colors"
-            >
-              <HeartHandshake className="w-4 h-4" />
-              <span>Кабинет волонтёра</span>
-            </a>
-          )}
-
           {user && hasPermission(user.role, "professional:dashboard") && (
             <a
               href="/psychologist"

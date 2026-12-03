@@ -14,9 +14,9 @@ export async function POST(req: NextRequest) {
     }
 
     const body = await req.json();
-    const { requestId, helperUserId, helperRole } = body; // helperRole: "VOLUNTEER" | "PROFESSIONAL"
+    const { requestId, helperUserId, helperRole } = body;
 
-    if (!requestId || !helperUserId || !helperRole) {
+    if (!requestId || !helperUserId || helperRole !== "PROFESSIONAL") {
       return NextResponse.json({ error: "Не все параметры переданы" }, { status: 400 });
     }
 
@@ -44,17 +44,12 @@ export async function POST(req: NextRequest) {
       where: { id: helperUserId },
       include: {
         profile: true,
-        volunteerProfile: true,
         professionalProfile: true,
       },
     });
 
     if (!helper || helper.status !== "ACTIVE") {
       return NextResponse.json({ error: "Выбранный специалист недоступен" }, { status: 400 });
-    }
-
-    if (helperRole === "VOLUNTEER" && (!helper.volunteerProfile || helper.volunteerProfile.status !== "APPROVED" || helper.volunteerProfile.availability !== "AVAILABLE")) {
-      return NextResponse.json({ error: "Волонтёр не одобрен или сейчас недоступен." }, { status: 400 });
     }
 
     const professionalIsEligible = helper.professionalProfile && (
@@ -65,23 +60,8 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: "Психолог не прошёл проверку или сейчас недоступен." }, { status: 400 });
     }
 
-    if (helperRole !== "VOLUNTEER" && helperRole !== "PROFESSIONAL") {
+    if (helperRole !== "PROFESSIONAL") {
       return NextResponse.json({ error: "Неизвестная роль специалиста." }, { status: 400 });
-    }
-
-    // Check capacity
-    if (helperRole === "VOLUNTEER" && helper.volunteerProfile) {
-      if (helper.volunteerProfile.activeConversationsCount >= helper.volunteerProfile.maxActiveConversations) {
-        return NextResponse.json(
-          { error: "У данного волонтёра уже достигнут лимит активных диалогов." },
-          { status: 400 }
-        );
-      }
-      // Increment active count
-      await prisma.volunteerProfile.update({
-        where: { id: helper.volunteerProfile.id },
-        data: { activeConversationsCount: { increment: 1 } },
-      });
     }
 
     // Update request
@@ -125,7 +105,7 @@ export async function POST(req: NextRequest) {
         title: "Новое обращение",
         message: `Вам назначено новое обращение поддержки.`,
         type: "HUMAN_ASSIGNED",
-        link: helperRole === "VOLUNTEER" ? "/volunteer/dashboard" : "/psychologist",
+        link: "/psychologist",
       },
     });
 

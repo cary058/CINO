@@ -3,7 +3,7 @@
 import React, { useState, useEffect } from "react";
 import { StarBackground } from "@/components/StarBackground";
 import { EarIcon } from "@/components/EarIcon";
-import { Compass, Users, Clock, AlertTriangle, ShieldCheck, UserCheck, Stethoscope, FileText, Send, Check } from "lucide-react";
+import { Compass, Users, Clock, AlertTriangle, ShieldCheck, Stethoscope, FileText, Send, Check } from "lucide-react";
 
 interface HumanRequest {
   id: string;
@@ -34,20 +34,6 @@ interface HumanRequest {
   }[];
 }
 
-interface Volunteer {
-  id: string;
-  userId: string;
-  maxActiveConversations: number;
-  activeConversationsCount: number;
-  fullName?: string;
-  education?: string;
-  user: {
-    id: string;
-    anonymousId: string;
-    profile?: { displayName: string };
-  };
-}
-
 interface Professional {
   id: string;
   userId: string;
@@ -63,7 +49,6 @@ interface Professional {
 
 export default function CoordinatorPage() {
   const [requests, setRequests] = useState<HumanRequest[]>([]);
-  const [volunteers, setVolunteers] = useState<Volunteer[]>([]);
   const [professionals, setProfessionals] = useState<Professional[]>([]);
   const [selectedRequest, setSelectedRequest] = useState<HumanRequest | null>(null);
   const [noteText, setNoteText] = useState("");
@@ -79,7 +64,6 @@ export default function CoordinatorPage() {
       if (res.ok) {
         const data = await res.json();
         setRequests(data.requests || []);
-        setVolunteers(data.availableVolunteers || []);
         setProfessionals(data.professionals || []);
         if (data.requests?.length > 0 && !selectedRequest) {
           setSelectedRequest(data.requests[0]);
@@ -98,7 +82,7 @@ export default function CoordinatorPage() {
     return () => window.clearInterval(refreshTimer);
   }, []);
 
-  const handleAssign = async (helperUserId: string, helperRole: "VOLUNTEER" | "PROFESSIONAL") => {
+  const handleAssign = async (helperUserId: string, helperRole: "PROFESSIONAL") => {
     if (!selectedRequest) return;
     if (selectedRequest.user.id === helperUserId) {
       setAssignmentMessage("Нельзя назначить человека поддержки на собственное обращение. Для проверки нужен отдельный аккаунт пользователя.");
@@ -179,13 +163,13 @@ export default function CoordinatorPage() {
   };
 
   return (
-    <main className="relative flex h-screen w-screen bg-[#091024] text-blue-100 font-sans overflow-hidden">
+    <main className="relative flex min-h-dvh w-full bg-[#091024] text-blue-100 font-sans overflow-x-hidden md:h-dvh md:overflow-hidden">
       <StarBackground />
 
-      <div className="relative flex flex-col flex-1 h-full max-w-7xl mx-auto p-3 md:p-6 z-10 overflow-hidden">
+      <div className="relative flex flex-col flex-1 min-h-dvh w-full max-w-7xl mx-auto p-2 sm:p-3 md:p-6 z-10 overflow-visible md:h-full md:min-h-0 md:overflow-hidden">
         {/* Header */}
-        <header className="flex items-center justify-between p-4 mb-3 rounded-3xl bg-[#101c38]/85 border border-blue-300/20 backdrop-blur-xl shadow-xl">
-          <div className="flex items-center gap-3">
+        <header className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 p-3 sm:p-4 mb-3 rounded-3xl bg-[#101c38]/85 border border-blue-300/20 backdrop-blur-xl shadow-xl">
+          <div className="flex flex-wrap items-center gap-2 sm:gap-3">
             <a href="/" className="flex items-center gap-2 hover:opacity-80 transition-opacity">
               <EarIcon size={26} glow />
               <span className="font-bold tracking-wider text-white">СИНО</span>
@@ -195,14 +179,14 @@ export default function CoordinatorPage() {
             </span>
           </div>
 
-          <div className="flex items-center gap-4 text-xs">
+          <div className="flex flex-wrap items-center gap-3 text-xs">
             <div className="flex items-center gap-1.5 text-blue-200">
               <Clock className="w-4 h-4 text-sky-300" />
               <span>В очереди: <strong className="text-white font-bold">{requests.length}</strong></span>
             </div>
             <div className="flex items-center gap-1.5 text-blue-200">
-              <UserCheck className="w-4 h-4 text-emerald-300" />
-              <span>Доступно волонтёров: <strong className="text-emerald-300 font-bold">{volunteers.length}</strong></span>
+              <Stethoscope className="w-4 h-4 text-purple-300" />
+              <span>Психологов: <strong className="text-purple-200 font-bold">{professionals.length}</strong></span>
             </div>
             <a
               href="/"
@@ -214,7 +198,7 @@ export default function CoordinatorPage() {
         </header>
 
         {/* Workspace */}
-        <div className="flex-1 grid grid-cols-1 md:grid-cols-3 gap-4 overflow-hidden">
+        <div className="flex-1 min-h-0 grid grid-cols-1 md:grid-cols-3 gap-3 sm:gap-4 overflow-y-auto md:overflow-hidden">
           {/* Left: Triage Queue */}
           <div className="p-4 rounded-3xl bg-[#101c38]/75 border border-white/10 backdrop-blur-xl shadow-xl flex flex-col overflow-hidden">
             <h3 className="text-sm font-bold text-white mb-3 flex items-center justify-between">
@@ -334,39 +318,7 @@ export default function CoordinatorPage() {
                     </p>
                   )}
 
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    {/* Volunteers Section */}
-                    <div className="space-y-2 p-3.5 rounded-2xl bg-[#142347]/60 border border-white/10 text-xs">
-                      <div className="flex items-center gap-1.5 text-sky-300 font-semibold mb-1">
-                        <UserCheck className="w-4 h-4" />
-                        <span>Доступные волонтёры ({volunteers.length})</span>
-                      </div>
-
-                      {volunteers.length === 0 ? (
-                        <p className="text-blue-300/50 py-2">Нет свободных волонтёров онлайн.</p>
-                      ) : (
-                        <div className="space-y-2">
-                          {volunteers.map((vol) => (
-                            <div key={vol.id} className="flex items-center justify-between p-2 rounded-xl bg-white/5">
-                              <div>
-                                <span className="font-bold text-white block">{vol.user.profile?.displayName || vol.fullName || "Волонтёр"}</span>
-                                <span className="text-[10px] text-blue-200/70">
-                                  Нагрузка: {vol.activeConversationsCount} / {vol.maxActiveConversations}
-                                </span>
-                              </div>
-                              <button
-                                onClick={() => handleAssign(vol.userId, "VOLUNTEER")}
-                                disabled={isAssigning}
-                                className="px-3 py-1 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-[11px] font-semibold transition-colors"
-                              >
-                                Назначить
-                              </button>
-                            </div>
-                          ))}
-                        </div>
-                      )}
-                    </div>
-
+                  <div className="grid grid-cols-1 gap-3">
                     {/* Verified Professionals Section */}
                     <div className="space-y-2 p-3.5 rounded-2xl bg-[#142347]/60 border border-white/10 text-xs">
                       <div className="flex items-center gap-1.5 text-purple-300 font-semibold mb-1">
@@ -379,9 +331,9 @@ export default function CoordinatorPage() {
                       ) : (
                         <div className="space-y-2">
                           {professionals.map((pro) => (
-                            <div key={pro.id} className="flex items-center justify-between p-2 rounded-xl bg-white/5">
+                            <div key={pro.id} className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 min-w-0 p-2 rounded-xl bg-white/5">
                               <div>
-                                <span className="font-bold text-white block">{pro.displayName}</span>
+                                <span className="font-bold text-white block break-words">{pro.displayName}</span>
                                 <span className="text-[10px] text-purple-200/70 truncate max-w-[140px] block">{pro.qualification}</span>
                                 <span className={`mt-1 inline-flex rounded-full px-2 py-0.5 text-[10px] ${
                                   pro.availability === "AVAILABLE"
@@ -398,7 +350,7 @@ export default function CoordinatorPage() {
                               <button
                                 onClick={() => handleAssign(pro.userId, "PROFESSIONAL")}
                                 disabled={isAssigning || pro.availability !== "AVAILABLE" || !["VERIFIED", "DEMO_VERIFIED"].includes(pro.verificationStatus)}
-                                className="px-3 py-1 rounded-lg bg-purple-600 hover:bg-purple-500 disabled:bg-white/10 disabled:text-white/40 disabled:cursor-not-allowed text-white text-[11px] font-semibold transition-colors"
+                                className="w-full sm:w-auto shrink-0 px-3 py-2 sm:py-1 rounded-lg bg-purple-600 hover:bg-purple-500 disabled:bg-white/10 disabled:text-white/40 disabled:cursor-not-allowed text-white text-[11px] font-semibold transition-colors"
                               >
                                 {! ["VERIFIED", "DEMO_VERIFIED"].includes(pro.verificationStatus) ? "Ожидает проверки" : pro.availability === "AVAILABLE" ? "Назначить" : pro.availability === "BUSY" ? "Психолог занят" : "Не на смене"}
                               </button>

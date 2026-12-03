@@ -6,7 +6,6 @@ import { EarIcon } from "@/components/EarIcon";
 import {
   LayoutDashboard,
   Users,
-  HeartHandshake,
   Stethoscope,
   ShieldAlert,
   Flag,
@@ -27,7 +26,6 @@ import {
 type AdminTab =
   | "overview"
   | "users"
-  | "volunteers"
   | "professionals"
   | "safety"
   | "reports"
@@ -39,7 +37,6 @@ export default function AdminPage() {
   const [tab, setTab] = useState<AdminTab>("overview");
   const [dashboardData, setDashboardData] = useState<any>(null);
   const [usersList, setUsersList] = useState<any[]>([]);
-  const [volunteersList, setVolunteersList] = useState<any[]>([]);
   const [professionalsList, setProfessionalsList] = useState<any[]>([]);
   const [safetyEventsList, setSafetyEventsList] = useState<any[]>([]);
   const [reportsList, setReportsList] = useState<any[]>([]);
@@ -68,9 +65,6 @@ export default function AdminPage() {
       if (tab === "users") {
         const uRes = await fetch(`/api/admin/users?search=${encodeURIComponent(userSearch)}`);
         if (uRes.ok) setUsersList((await uRes.json()).users || []);
-      } else if (tab === "volunteers") {
-        const vRes = await fetch("/api/admin/volunteers");
-        if (vRes.ok) setVolunteersList((await vRes.json()).volunteers || []);
       } else if (tab === "professionals") {
         const pRes = await fetch("/api/admin/professionals");
         if (pRes.ok) setProfessionalsList((await pRes.json()).professionals || []);
@@ -120,20 +114,6 @@ export default function AdminPage() {
       }
     } catch (err) {
       console.error("Kill switch error:", err);
-    }
-  };
-
-  // Volunteer Approval
-  const handleVolunteerStatus = async (volunteerId: string, status: string) => {
-    try {
-      await fetch("/api/admin/volunteers", {
-        method: "PATCH",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ volunteerId, status }),
-      });
-      loadData();
-    } catch (err) {
-      console.error("Volunteer status error:", err);
     }
   };
 
@@ -231,7 +211,6 @@ export default function AdminPage() {
           {[
             { id: "overview", label: "Обзор", icon: LayoutDashboard },
             { id: "users", label: "Пользователи", icon: Users },
-            { id: "volunteers", label: "Волонтёры", icon: HeartHandshake },
             { id: "professionals", label: "Психологи", icon: Stethoscope },
             { id: "safety", label: "Безопасность", icon: ShieldAlert },
             { id: "reports", label: "Жалобы", icon: Flag },
@@ -317,10 +296,7 @@ export default function AdminPage() {
                   <span className="text-blue-300/70">В очереди сейчас</span>
                   <div className="text-2xl font-bold text-amber-300">{dashboardData.metrics.waitingRequests}</div>
                 </div>
-                <div className="p-4 rounded-2xl bg-white/5 border border-white/5 space-y-1">
-                  <span className="text-blue-300/70">Волонтёры онлайн</span>
-                  <div className="text-2xl font-bold text-emerald-300">{dashboardData.metrics.availableVolunteers}</div>
-                </div>
+</div>
                 <div className="p-4 rounded-2xl bg-white/5 border border-white/5 space-y-1">
                   <span className="text-blue-300/70">Психологи онлайн</span>
                   <div className="text-2xl font-bold text-purple-300">{dashboardData.metrics.availableProfessionals}</div>
@@ -406,50 +382,7 @@ export default function AdminPage() {
             </div>
           )}
 
-          {/* 3. VOLUNTEERS TAB */}
-          {tab === "volunteers" && (
-            <div className="space-y-4 text-xs">
-              <h3 className="text-sm font-bold text-white mb-2">Кандидаты и волонтёры платформы</h3>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                {volunteersList.map((vol) => (
-                  <div key={vol.id} className="p-4 rounded-2xl bg-white/5 border border-white/10 space-y-2">
-                    <div className="flex items-center justify-between">
-                      <h4 className="font-bold text-white text-sm">{vol.fullName || vol.user?.profile?.displayName || "Волонтёр"}</h4>
-                      <span className="px-2 py-0.5 rounded-full bg-blue-500/20 text-blue-200 font-mono text-[11px]">
-                        {vol.status}
-                      </span>
-                    </div>
-                    <p className="text-blue-200/80"><strong>Образование:</strong> {vol.education || "Не указано"}</p>
-                    <p className="text-blue-200/80"><strong>Мотивация:</strong> {vol.motivation || "—"}</p>
-                    <p className="text-sky-300">
-                      <strong>Обучение:</strong> {vol.user?.volunteerProgress?.[0]?.completedModules || 0} / 10 модулей
-                    </p>
-
-                    <div className="flex gap-2 pt-2 border-t border-white/5">
-                      {vol.status !== "APPROVED" && (
-                        <button
-                          onClick={() => handleVolunteerStatus(vol.id, "APPROVED")}
-                          className="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold"
-                        >
-                          Одобрить волонтёра
-                        </button>
-                      )}
-                      {vol.status !== "REJECTED" && (
-                        <button
-                          onClick={() => handleVolunteerStatus(vol.id, "REJECTED")}
-                          className="px-3 py-1.5 rounded-xl bg-red-600/60 hover:bg-red-600 text-white font-semibold"
-                        >
-                          Отклонить
-                        </button>
-                      )}
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-          )}
-
-          {/* 4. PROFESSIONALS TAB */}
+          {/* 3. PROFESSIONALS TAB */}
           {tab === "professionals" && (
             <div className="space-y-4 text-xs">
               <h3 className="text-sm font-bold text-white mb-2">Верификация специалистов-психологов</h3>
@@ -598,7 +531,6 @@ export default function AdminPage() {
                       ) : (
                         <>
                           <option value="COORDINATOR">COORDINATOR (Направляющий)</option>
-                          <option value="VOLUNTEER">VOLUNTEER (Волонтёр)</option>
                           <option value="PROFESSIONAL">PROFESSIONAL (Психолог)</option>
                           <option value="MODERATOR">MODERATOR (Модератор)</option>
                           <option value="ADMIN">ADMIN (Администратор)</option>

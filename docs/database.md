@@ -10,10 +10,7 @@
 3. `UserConsent` — история согласий (`TERMS`, `PRIVACY`, `AI_ACKNOWLEDGEMENT`, `LIMITATIONS`, `HUMAN_RULES`).
 4. `AIChat` & `AIMessage` — изолированные треды диалогов с ИИ и категоризация рисков.
 5. `HumanSupportRequest` — обращения к живым людям, статусы очереди (`QUEUED`, `ASSIGNED`, `ACTIVE`, `CLOSED`).
-6. `HumanChat` & `HumanMessage` — диалоги между пользователями и волонтёрами/психологами.
 7. `InternalNote` — закрытые служебные заметки направляющих и администраторов.
-8. `VolunteerProfile` & `ProfessionalProfile` — статусы верификации, доступность (`AVAILABLE`, `BUSY`, `OFFLINE`), лимиты нагрузки.
-9. `TrainingCourse`, `TrainingModule`, `TrainingAttempt`, `VolunteerProgress` — модули и результаты тестирования волонтёров.
 10. `Report` & `ModerationAction` — жалобы и действия модераторов.
 11. `SafetyEvent` — журнал критических событий и триггеров.
 12. `CrisisResource` — актуальные телефоны экстренных служб (112) и горячих линий.

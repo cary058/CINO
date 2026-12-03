@@ -50,27 +50,10 @@ export async function GET(req: NextRequest) {
       },
     });
 
-    // 2. Fetch available volunteers
-    const availableVolunteers = await prisma.volunteerProfile.findMany({
-      where: {
-        status: "APPROVED",
-        availability: "AVAILABLE",
-      },
-      include: {
-        user: {
-          select: {
-            id: true,
-            anonymousId: true,
-            profile: { select: { displayName: true } },
-          },
-        },
-      },
-    });
-
     // Show every verified professional so the coordinator can see who is free,
     // busy, or off shift. Demo profiles are only included in demo deployments.
     const verificationStatuses = process.env.DEMO_MODE === "true"
-      ? ["VERIFIED", "DEMO_VERIFIED", "PENDING"]
+      ? ["VERIFIED", "DEMO_VERIFIED"]
       : ["VERIFIED"];
     const professionals = await prisma.professionalProfile.findMany({
       where: {
@@ -89,7 +72,6 @@ export async function GET(req: NextRequest) {
 
     return NextResponse.json({
       requests,
-      availableVolunteers,
       professionals,
     });
   } catch (error) {

@@ -26,9 +26,7 @@ export async function POST(req: NextRequest) {
     }
 
     const isCoordinator = hasPermission(user.role, "coordinator:dashboard");
-    const isAssignedHelper = request.assignedHumanId === user.id &&
-      ((request.assignedHumanRole === "VOLUNTEER" && hasPermission(user.role, "volunteer:dashboard")) ||
-       (request.assignedHumanRole === "PROFESSIONAL" && hasPermission(user.role, "professional:dashboard")));
+    const isAssignedHelper = request.assignedHumanId === user.id && request.assignedHumanRole === "PROFESSIONAL" && hasPermission(user.role, "professional:dashboard");
     if (!isCoordinator && !isAssignedHelper) {
       return NextResponse.json({ error: "Доступ запрещен" }, { status: 403 });
     }

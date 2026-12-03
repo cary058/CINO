@@ -1,6 +1,5 @@
 export type UserRole =
   | "USER"
-  | "VOLUNTEER"
   | "COORDINATOR"
   | "PROFESSIONAL"
   | "MODERATOR"
@@ -46,14 +45,6 @@ export type HumanRequestCategory =
   | "DONT_KNOW"
   | "OTHER";
 
-export type VolunteerStatus =
-  | "PENDING"
-  | "UNDER_REVIEW"
-  | "TRAINING"
-  | "APPROVED"
-  | "REJECTED"
-  | "SUSPENDED";
-
 export type AvailabilityStatus = "AVAILABLE" | "BUSY" | "OFFLINE" | "PAUSED";
 
 export type ProfessionalStatus =
@@ -86,13 +77,6 @@ export interface SessionUser {
   language: string;
   hasAcceptedConsents: boolean;
   hasAcceptedHumanRules: boolean;
-  volunteerProfile?: {
-    status: VolunteerStatus;
-    availability: AvailabilityStatus;
-    trainingCompleted: boolean;
-    maxActiveConversations: number;
-    activeConversationsCount: number;
-  } | null;
   professionalProfile?: {
     verificationStatus: ProfessionalStatus;
     availability: AvailabilityStatus;

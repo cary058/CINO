@@ -116,7 +116,7 @@ export function OnboardingModal({ isOpen, onComplete }: OnboardingModalProps) {
                 <div>
                   <h4 className="text-sm font-semibold text-white">3. Человек поддержки</h4>
                   <p className="text-xs text-blue-200/80 leading-relaxed mt-0.5">
-                    При необходимости разговор продолжается в отдельном безопасном чате с подготовленным волонтёром или психологом.
+                    При необходимости разговор продолжается в отдельном безопасном чате с подготовленным психологом.
                   </p>
                 </div>
               </div>

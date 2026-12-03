@@ -4,7 +4,7 @@ import { EarIcon } from "./EarIcon";
 
 interface MessageBubbleProps {
   content: string;
-  senderType: "USER" | "AI" | "COORDINATOR" | "VOLUNTEER" | "PROFESSIONAL" | "SYSTEM";
+  senderType: "USER" | "AI" | "COORDINATOR" | "PROFESSIONAL" | "SYSTEM";
   senderName?: string;
   createdAt?: string | Date;
   contactWarning?: string;

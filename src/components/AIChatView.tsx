@@ -75,7 +75,8 @@ export function AIChatView({ onRequestHuman }: AIChatViewProps) {
         const res = await fetch(`/api/ai/chats/${activeThreadId}`);
         if (res.ok) {
           const data = await res.json();
-          setMessages(data.chat?.messages || []);
+          const loaded = data.chat?.messages || [];
+          setMessages(loaded.length ? loaded : [{ id: "welcome-" + activeThreadId, senderType: "AI", content: "Привет. Я СИНО, я здесь, чтобы спокойно тебя выслушать. Не обязательно сразу знать, с чего начать — что сейчас больше всего хочется рассказать?", createdAt: new Date().toISOString() }]);
           setTimeout(scrollToBottom, 100);
         }
       } catch (err) {
@@ -99,7 +100,7 @@ export function AIChatView({ onRequestHuman }: AIChatViewProps) {
         const data = await res.json();
         setThreads((prev) => [data.chat, ...prev]);
         setActiveThreadId(data.chat.id);
-        setMessages([]);
+        setMessages(data.chat.messages || []);
       }
     } catch (err) {
       console.error("Error creating chat:", err);

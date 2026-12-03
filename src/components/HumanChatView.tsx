@@ -10,7 +10,7 @@ import { SessionUser } from "@/types";
 
 interface Message {
   id: string;
-  senderType: "USER" | "COORDINATOR" | "VOLUNTEER" | "PROFESSIONAL" | "SYSTEM";
+  senderType: "USER" | "COORDINATOR" | "PROFESSIONAL" | "SYSTEM";
   senderName?: string;
   content: string;
   createdAt: string;
@@ -137,7 +137,7 @@ export function HumanChatView({ user }: HumanChatViewProps) {
     }
   };
 
-  const helperName = activeChat?.helper?.professionalProfile?.displayName || activeChat?.helper?.profile?.displayName || "Человек поддержки";
+  const helperName = activeChat?.helper?.professionalProfile?.displayName || activeChat?.helper?.profile?.displayName || "Психолог";
   const isPsychologist = activeChat?.helperRole === "PROFESSIONAL";
 
   return (
@@ -166,7 +166,7 @@ export function HumanChatView({ user }: HumanChatViewProps) {
             <span>Чат с человеком</span>
           </h2>
           <p className="text-xs text-blue-200/70">
-            Личный защищённый диалог с волонтёром или проверенным психологом.
+            Личный защищённый диалог с проверенным психологом.
           </p>
         </div>
 
@@ -191,7 +191,7 @@ export function HumanChatView({ user }: HumanChatViewProps) {
           <div className="space-y-1 max-w-md">
             <h3 className="text-base font-bold text-white">Пока никто не подключён</h3>
             <p className="text-xs text-blue-200/80 leading-relaxed">
-              Сначала создайте обращение в чате с направляющим. Когда он назначит волонтёра или проверенного психолога, их переписка появится здесь.
+              Сначала создайте обращение в чате с направляющим. Когда он назначит проверенного психолога, их переписка появится здесь.
             </p>
           </div>
         </div>
@@ -215,7 +215,7 @@ export function HumanChatView({ user }: HumanChatViewProps) {
                   ) : (
                     <span className="flex items-center gap-1 px-2 py-0.5 rounded-full bg-blue-500/20 border border-blue-400/30 text-[10px] text-blue-200 font-medium">
                       <UserCheck className="w-3 h-3" />
-                      <span>Волонтёр поддержки</span>
+                      
                     </span>
                   )}
                 </div>
@@ -247,7 +247,7 @@ export function HumanChatView({ user }: HumanChatViewProps) {
           <div className="pt-2 pb-2">
             <MessageComposer
               onSendMessage={handleSendMessage}
-              placeholder="Напишите сообщение человеку поддержки..."
+              placeholder="Напишите сообщение психологу..."
             />
           </div>
         </div>

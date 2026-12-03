@@ -25,7 +25,6 @@
 - `POST /api/human-requests` — Запрос помощи человека («Мне нужен человек»).
 - `GET /api/human-requests` — Активное обращение пользователя.
 - `GET /api/coordinator/queue` — Очередь обращений для координатора.
-- `POST /api/coordinator/assign` — Назначение волонтёра/психолога.
 - `POST /api/coordinator/transfer` — Передача обращения.
 - `POST /api/coordinator/escalate` — Экстренная кризисная эскалация.
 - `POST /api/coordinator/close` — Закрытие обращения.
@@ -34,11 +33,6 @@
 - `GET /api/human/chats/:id` — Загрузка сообщений чата с человеком.
 - `POST /api/human/chats/:id/messages` — Отправка сообщения человеку (с анти-контакт фильтром).
 
-## 5. Волонтёры и психологи
-- `POST /api/volunteer/apply` — Подача заявки в волонтёры.
-- `GET /api/volunteer/training` — Модули обучающего курса.
-- `POST /api/volunteer/training/submit` — Проверка ответа на тест модуля.
-- `PATCH /api/volunteer/status` — Переключение доступности волонтёра.
 - `POST /api/professional/apply` — Заявка психолога на верификацию.
 - `PATCH /api/professional/status` — Переключение доступности психолога.
 
@@ -46,7 +40,6 @@
 - `GET /api/admin/dashboard` — Сводные метрики платформы.
 - `GET /api/admin/users` — Список пользователей и поиск.
 - `PATCH /api/admin/users` — Блокировка/разблокировка пользователей.
-- `PATCH /api/admin/volunteers` — Одобрение/отклонение волонтёров.
 - `PATCH /api/admin/professionals` — Верификация дипломов психологов.
 - `GET /api/admin/safety-events` — Журнал событий риска.
 - `GET /api/admin/audit-logs` — Журнал безопасности.

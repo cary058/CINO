@@ -44,6 +44,7 @@ export async function POST(req: NextRequest) {
         userId: user.id,
         title,
         mode,
+        messages: { create: { senderType: "AI", content: "Привет. Я СИНО, я здесь, чтобы спокойно тебя выслушать. Не обязательно сразу знать, с чего начать — что сейчас больше всего хочется рассказать?" } },
       },
       include: {
         messages: true,

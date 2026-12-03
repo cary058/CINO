@@ -29,7 +29,7 @@ async function main() {
 
   // Revoke all seeded staff roles and grant the single configured account every role.
   await prisma.user.updateMany({
-    where: { email: { not: email }, role: { in: ['VOLUNTEER', 'COORDINATOR', 'PROFESSIONAL', 'MODERATOR', 'ADMIN', 'SUPER_ADMIN'] } },
+    where: { email: { not: email }, role: { in: ['COORDINATOR', 'PROFESSIONAL', 'MODERATOR', 'ADMIN', 'SUPER_ADMIN'] } },
     data: { role: 'USER' },
   });
 

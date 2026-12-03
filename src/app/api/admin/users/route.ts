@@ -27,9 +27,7 @@ export async function GET(req: NextRequest) {
         ...(role && { role }),
       },
       include: {
-        profile: true,
-        volunteerProfile: true,
-        professionalProfile: true,
+        profile: true,professionalProfile: true,
       },
       orderBy: { createdAt: "desc" },
       take: 50,
