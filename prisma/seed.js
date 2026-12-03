@@ -17,7 +17,8 @@ async function main() {
     { key: 'MINIMUM_AGE', value: '18', description: 'Минимальный допустимый возраст пользователя' },
     { key: 'DEFAULT_LANGUAGE', value: 'ru', description: 'Язык по умолчанию' },
     { key: 'ENABLE_AI', value: 'true', description: 'Главный выключатель (Kill Switch) для ИИ' },
-    { key: 'ENABLE_HUMAN_SUPPORT', value: 'true', description: 'Главный выключатель для поддержки живыми людьми' },    { key: 'ENABLE_PROFESSIONAL_REGISTRATION', value: 'true', description: 'Приём заявок от специалистов' },
+    { key: 'ENABLE_HUMAN_SUPPORT', value: 'true', description: 'Главный выключатель для поддержки живыми людьми' },
+    { key: 'ENABLE_PROFESSIONAL_REGISTRATION', value: 'true', description: 'Приём заявок от специалистов' },
     { key: 'RETENTION_AI_DAYS', value: '90', description: 'Срок хранения диалогов с ИИ в днях' },
     { key: 'RETENTION_HUMAN_DAYS', value: '180', description: 'Срок хранения диалогов с людьми в днях' },
     { key: 'RETENTION_AUDIT_DAYS', value: '365', description: 'Срок хранения аудит-логов в днях' },
@@ -82,6 +83,7 @@ async function main() {
     }
   }
 
+  if (passwordHash) {
   // 4. Seed Accounts
   // A. Admin Bootstrap (SUPER_ADMIN)
   const adminUser = await prisma.user.upsert({
@@ -255,12 +257,21 @@ async function main() {
     });
   }
 
+  } else {
+    console.log('ℹ️ SEED_DEMO_PASSWORD is not configured; skipping demo account seeding.');
+  }
+
   console.log('✅ Seed completed successfully!');
+  if (passwordHash) {
   console.log('--- Local development accounts created with SEED_DEMO_PASSWORD ---');
   console.log('👑 Admin:        admin@sino.kz');
-  console.log('🧭 Coordinator:  coordinator@sino.kz');  console.log('🎓 Psychologist: psychologist@sino.kz');
+  console.log('🧭 Coordinator:  coordinator@sino.kz');
+  console.log('🎓 Psychologist: psychologist@sino.kz');
   console.log('🛡️ Moderator:    moderator@sino.kz');
   console.log('👤 Regular User: user@sino.kz');
+  } else {
+    console.log('ℹ️ SEED_DEMO_PASSWORD is not configured; demo accounts were not created.');
+  }
 }
 
 main()
